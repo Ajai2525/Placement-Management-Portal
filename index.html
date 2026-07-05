@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Management Portal</title>
+    <!-- Modern Google Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Ionicons for premium vector iconography -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <!-- Custom styling stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- App Container -->
+    <div id="app">
+        <!-- TOP NAVIGATION BAR -->
+        <header id="main-nav" class="hidden">
+            <div class="nav-left">
+                <div class="logo">
+                    <span class="logo-icon"><ion-icon name="rocket-sharp"></ion-icon></span>
+                    <span class="logo-text">Hire<span class="logo-accent">Link</span></span>
+                </div>
+            </div>
+            
+            <div class="nav-center">
+                <div class="role-badge" id="nav-role-badge">
+                    <span id="current-role-label">Student</span> Dashboard
+                </div>
+            </div>
+
+            <div class="nav-right">
+                <!-- Theme Toggle Button -->
+                <button id="theme-toggle" class="nav-btn-icon" title="Toggle Light/Dark Theme">
+                    <ion-icon id="theme-toggle-icon" name="sunny-outline"></ion-icon>
+                </button>
+                
+                <!-- User Profile Summary -->
+                <div class="user-profile-menu">
+                    <div class="user-avatar" id="nav-user-avatar">S</div>
+                    <div class="user-info">
+                        <span class="user-name" id="nav-user-name">Loading...</span>
+                        <span class="user-subtext" id="nav-user-subtext">CS Department</span>
+                    </div>
+                </div>
+
+                <!-- Logout Button -->
+                <button id="logout-btn" class="logout-btn">
+                    <ion-icon name="log-out-outline"></ion-icon>
+                    <span>Sign Out</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- MAIN LAYOUT -->
+        <main id="main-content">
+            
+            <!-- 0. ROLE SELECTION PAGE -->
+            <section id="page-role-select" class="page-container">
+                <div class="hero-section">
+                    <div class="hero-left">
+                        <div class="badge-new">⚡ Automated Campus Recruitment</div>
+                        <h1>Centralized Placement <br><span class="gradient-text">Management Portal</span></h1>
+                        <p class="hero-desc">Automate registrations, track job eligibility checks, schedule interviews, and visualize placement statistics dynamically in one premium dashboard.</p>
+                        
+                        <div class="hero-stats">
+                            <div class="hero-stat-card">
+                                <h3>87%</h3>
+                                <p>Placement Rate</p>
+                            </div>
+                            <div class="hero-stat-card">
+                                <h3>44 LPA</h3>
+                                <p>Highest Package</p>
+                            </div>
+                            <div class="hero-stat-card">
+                                <h3>50+</h3>
+                                <p>Recruiters</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="hero-right">
+                        <div class="role-selection-card glass">
+                            <div class="role-header">
+                                <h2>Select Your Role</h2>
+                                <p>Choose your portal to continue</p>
+                            </div>
+                            
+                            <div class="role-buttons-grid">
+                                <button class="role-card-btn" id="select-student-role">
+                                    <ion-icon name="person-circle-outline"></ion-icon>
+                                    <h3>Student</h3>
+                                    <p>Login & Register</p>
+                                </button>
+                                <button class="role-card-btn" id="select-officer-role">
+                                    <ion-icon name="shield-checkmark-outline"></ion-icon>
+                                    <h3>Placement Officer</h3>
+                                    <p>Login Only</p>
+                                </button>
+                                <button class="role-card-btn" id="select-recruiter-role">
+                                    <ion-icon name="business-outline"></ion-icon>
+                                    <h3>Recruiter</h3>
+                                    <p>Login Only</p>
+                                </button>
+                            </div>
+
+                            <div class="doc-btn-container">
+                                <button class="doc-info-btn" id="view-documentation">
+                                    <ion-icon name="information-circle-outline"></ion-icon>
+                                    <span>Project Documentation</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 0.5 PROJECT DOCUMENTATION PAGE -->
+            <section id="page-documentation" class="page-container hidden">
+                <div class="doc-container">
+                    <button class="back-btn-doc" id="back-from-doc">
+                        <ion-icon name="chevron-back-outline"></ion-icon>
+                        <span>Back</span>
+                    </button>
+
+                    <div class="doc-header">
+                        <h1>📋 Placement Management Portal</h1>
+                        <p class="doc-subtitle">Developed By: <strong>Ajai N V</strong></p>
+                        <p class="doc-subtitle">Placement Officer: <strong>Mr. Ajai N V</strong></p>
+                    </div>
+
+                    <div class="doc-content">
+                        <section class="doc-section">
+                            <h2><ion-icon name="star-outline"></ion-icon> Project Overview</h2>
+                            <p>The <strong>Placement Management Portal</strong> is a web-based application designed to automate and simplify the campus recruitment process. It connects <strong>students, placement officers, and companies</strong> through a single integrated platform, eliminating manual paperwork and improving communication and efficiency.</p>
+                        </section>
+
+                        <section class="doc-section">
+                            <h2><ion-icon name="warning-outline"></ion-icon> Problem Statement</h2>
+                            <p>Traditional placement processes rely on:</p>
+                            <ul>
+                                <li>Manual Excel sheets and paper forms</li>
+                                <li>WhatsApp messages and email chains</li>
+                                <li>Data duplication and inconsistencies</li>
+                                <li>Time-consuming eligibility verification</li>
+                                <li>Difficulty tracking applications</li>
+                            </ul>
+                            <p><strong>Solution:</strong> Centralized online system for transparent, efficient recruitment.</p>
+                        </section>
+
+                        <section class="doc-section">
+                            <h2><ion-icon name="target-outline"></ion-icon> Objectives</h2>
+                            <ul>
+                                <li>Automate the campus placement process</li>
+                                <li>Maintain student information securely</li>
+                                <li>Reduce paperwork and manual work</li>
+                                <li>Automatically check student eligibility (CGPA, Backlogs, Branch)</li>
+                                <li>Allow companies to post job openings</li>
+                                <li>Schedule interviews efficiently</li>
+                                <li>Track placement status in real time</li>
+                                <li>Generate placement reports and analytics</li>
+                            </ul>
+                        </section>
+
+                        <section class="doc-section">
+                            <h2><ion-icon name="layers-outline"></ion-icon> System Modules</h2>
+                            <div class="modules-grid">
+                                <div class="module-card">
+                                    <h3><ion-icon name="person-outline"></ion-icon> Student Module</h3>
+                                    <ul>
+                                        <li>Registration & Login</li>
+                                        <li>Update Profile</li>
+                                        <li>View Eligible Jobs</li>
+                                        <li>Apply for Positions</li>
+                                        <li>View Interview Schedule</li>
+                                        <li>Track Placement Status</li>
+                                    </ul>
+                                </div>
+                                <div class="module-card">
+                                    <h3><ion-icon name="shield-checkmark-outline"></ion-icon> Officer Module</h3>
+                                    <ul>
+                                        <li>Secure Login</li>
+                                        <li>Manage Student Records</li>
+                                        <li>Add Companies</li>
+                                        <li>Post Job Openings</li>
+                                        <li>Schedule Interviews</li>
+                                        <li>Generate Reports</li>
+                                    </ul>
+                                </div>
+                                <div class="module-card">
+                                    <h3><ion-icon name="business-outline"></ion-icon> Company Module</h3>
+                                    <ul>
+                                        <li>Company Login</li>
+                                        <li>Post Jobs</li>
+                                        <li>View Candidates</li>
+                                        <li>Shortlist Students</li>
+                                        <li>Update Selection</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="doc-section">
+                            <h2><ion-icon name="cog-outline"></ion-icon> Technologies Used</h2>
+                            <div class="tech-grid">
+                                <div class="tech-item">
+                                    <strong>Frontend:</strong> HTML5, CSS3, JavaScript
+                                </div>
+                                <div class="tech-item">
+                                    <strong>Backend:</strong> Java (Spring Boot)
+                                </div>
+                                <div class="tech-item">
+                                    <strong>Database:</strong> MySQL
+                                </div>
+                                <div class="tech-item">
+                                    <strong>Server:</strong> Apache Tomcat
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="doc-section">
+                            <h2><ion-icon name="checkmark-circle-outline"></ion-icon> Key Features</h2>
+                            <div class="features-list">
+                                <div class="feature-item">✅ Student Registration & Login with Roll Number</div>
+                                <div class="feature-item">✅ Placement Officer Login</div>
+                                <div class="feature-item">✅ Company Management System</div>
+                                <div class="feature-item">✅ Resume Upload & Verification</div>
+                                <div class="feature-item">✅ Automatic Eligibility Check (CGPA, Branch, Backlogs)</div>
+                                <div class="feature-item">✅ Job Application System</div>
+                                <div class="feature-item">✅ Interview Scheduling</div>
+                                <div class="feature-item">✅ Real-time Placement Status Tracking</div>
+                                <div class="feature-item">✅ Dashboard Reports & Analytics</div>
+                                <div class="feature-item">✅ Secure Authentication</div>
+                            </div>
+                        </section>
+
+                        <section class="doc-section">
+                            <h2><ion-icon name="rocket-outline"></ion-icon> Future Enhancements</h2>
+                            <ul>
+                                <li>Email & SMS Notifications</li>
+                                <li>AI Resume Screening</li>
+                                <li>Attendance Tracking with QR Code</li>
+                                <li>Company Feedback System</li>
+                                <li>Mobile App Integration</li>
+                                <li>Advanced Dashboard Analytics</li>
+                                <li>Export Reports to PDF/Excel</li>
+                            </ul>
+                        </section>
+
+                        <section class="doc-section">
+                            <h2><ion-icon name="thumbs-up-outline"></ion-icon> Advantages</h2>
+                            <ul>
+                                <li>⏱️ Saves Time - Automates manual processes</li>
+                                <li>📄 Reduces Paperwork - Complete digital solution</li>
+                                <li>📊 Improves Management - Centralized data</li>
+                                <li>💬 Easy Communication - Direct interaction</li>
+                                <li>✔️ Accurate Eligibility Checking - Automated verification</li>
+                                <li>🔒 Secure Data Storage - Protected information</li>
+                                <li>👥 User-Friendly Interface - Intuitive design</li>
+                            </ul>
+                        </section>
+
+                        <section class="doc-section final">
+                            <h2><ion-icon name="checkmark-done-outline"></ion-icon> Expected Outcome</h2>
+                            <p>The Placement Management Portal provides a <strong>complete digital solution</strong> for campus placements. It enables:</p>
+                            <ul>
+                                <li>✅ Students to apply for jobs online seamlessly</li>
+                                <li>✅ Placement officers to manage recruitment efficiently</li>
+                                <li>✅ Companies to recruit eligible candidates quickly</li>
+                                <li>✅ A transparent, secure, and organized placement process</li>
+                            </ul>
+                            <p style="margin-top: 1.5rem; text-align: center; font-size: 1.1rem;"><strong>Department:</strong> Computer Science and Engineering | <strong>Academic Year:</strong> 2025–2026</p>
+                        </section>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 1. STUDENT LOGIN PAGE -->
+            <section id="page-student-login" class="page-container hidden">
+                <div class="hero-section">
+                    <div class="hero-left">
+                        <div class="badge-new">⚡ Automated Campus Recruitment</div>
+                        <h1>Student Portal<br><span class="gradient-text">Login</span></h1>
+                        <p class="hero-desc">Sign in with your roll number and password to access job opportunities and track your placement journey.</p>
+                    </div>
+                    
+                    <div class="hero-right">
+                        <div class="auth-card glass">
+                            <div class="auth-header">
+                                <button class="back-btn" id="back-from-student-login">
+                                    <ion-icon name="chevron-back-outline"></ion-icon>
+                                </button>
+                                <h2>Student Login</h2>
+                                <p>Enter your personal credentials</p>
+                            </div>
+                            
+                            <form id="student-login-form">
+                                <div class="input-group">
+                                    <label for="student-rollno">Roll Number</label>
+                                    <div class="input-wrapper">
+                                        <ion-icon name="id-card-outline" class="input-icon"></ion-icon>
+                                        <input type="text" id="student-rollno" required placeholder="Enter your roll number (e.g., CS2023001)">
+                                    </div>
+                                </div>
+
+                                <div class="input-group">
+                                    <label for="student-password">Password</label>
+                                    <div class="input-wrapper">
+                                        <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
+                                        <input type="password" id="student-password" required placeholder="Enter your password">
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="submit-btn">
+                                    <span>Sign In</span>
+                                    <ion-icon name="arrow-forward-outline"></ion-icon>
+                                </button>
+                            </form>
+
+                            <div class="auth-footer">
+                                <p>New student? <button type="button" class="link-btn" id="go-to-student-register">Create an account</button></p>
+                                <div class="demo-section">
+                                    <p class="demo-label">Try Demo Accounts:</p>
+                                    <div class="demo-buttons-grid">
+                                        <button type="button" class="demo-btn" data-rollno="CS2023001" data-pass="password123">
+                                            <span>Demo 1</span>
+                                        </button>
+                                        <button type="button" class="demo-btn" data-rollno="CS2023023" data-pass="password123">
+                                            <span>Demo 2</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. STUDENT REGISTER PAGE -->
+            <section id="page-student-register" class="page-container hidden">
+                <div class="hero-section">
+                    <div class="hero-left">
+                        <div class="badge-new">⚡ Automated Campus Recruitment</div>
+                        <h1>Student Portal<br><span class="gradient-text">Register</span></h1>
+                        <p class="hero-desc">Create your account with your personal roll number and password to access job opportunities and track your placement journey.</p>
+                    </div>
+                    
+                    <div class="hero-right">
+                        <div class="auth-card glass">
+                            <div class="auth-header">
+                                <button class="back-btn" id="back-from-student-register">
+                                    <ion-icon name="chevron-back-outline"></ion-icon>
+                                </button>
+                                <h2>Student Register</h2>
+                                <p>Create your personal account</p>
+                            </div>
+                            
+                            <form id="student-register-form">
+                                <div class="input-group">
+                                    <label for="register-name">Full Name</label>
+                                    <div class="input-wrapper">
+                                        <ion-icon name="person-outline" class="input-icon"></ion-icon>
+                                        <input type="text" id="register-name" required placeholder="Your full name">
+                                    </div>
+                                </div>
+
+                                <div class="input-group">
+                                    <label for="register-rollno">Roll Number</label>
+                                    <div class="input-wrapper">
+                                        <ion-icon name="id-card-outline" class="input-icon"></ion-icon>
+                                        <input type="text" id="register-rollno" required placeholder="Your personal roll number (e.g., CS2023001)">
+                                    </div>
+                                </div>
+
+                                <div class="input-group">
+                                    <label for="register-email">Email Address</label>
+                                    <div class="input-wrapper">
+                                        <ion-icon name="mail-outline" class="input-icon"></ion-icon>
+                                        <input type="email" id="register-email" required placeholder="your.name@college.edu">
+                                    </div>
+                                </div>
+
+                                <div class="input-group">
+                                    <label for="register-password">Create Password</label>
+                                    <div class="input-wrapper">
+                                        <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
+                                        <input type="password" id="register-password" required placeholder="Create a strong password">
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="submit-btn">
+                                    <span>Create Account</span>
+                                    <ion-icon name="arrow-forward-outline"></ion-icon>
+                                </button>
+                            </form>
+
+                            <div class="auth-footer">
+                                <p>Already have an account? <button type="button" class="link-btn" id="go-to-student-login">Login here</button></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. PLACEMENT OFFICER LOGIN PAGE -->
+            <section id="page-officer-login" class="page-container hidden">
+                <div class="hero-section">
+                    <div class="hero-left">
+                        <div class="badge-new">⚡ Automated Campus Recruitment</div>
+                        <h1>Placement Officer<br><span class="gradient-text">Portal</span></h1>
+                        <p class="hero-desc">Manage placements, schedule interviews, and track recruitment drive analytics.</p>
+                    </div>
+                    
+                    <div class="hero-right">
+                        <div class="auth-card glass">
+                            <div class="auth-header">
+                                <button class="back-btn" id="back-from-officer-login">
+                                    <ion-icon name="chevron-back-outline"></ion-icon>
+                                </button>
+                                <h2>Officer Login</h2>
+                                <p>Access the placement dashboard</p>
+                            </div>
+                            
+                            <form id="officer-login-form">
+                                <div class="input-group">
+                                    <label for="officer-email">Email Address</label>
+                                    <div class="input-wrapper">
+                                        <ion-icon name="mail-outline" class="input-icon"></ion-icon>
+                                        <input type="email" id="officer-email" required placeholder="officer@college.edu">
+                                    </div>
+                                </div>
+
+                                <div class="input-group">
+                                    <label for="officer-password">Password</label>
+                                    <div class="input-wrapper">
+                                        <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
+                                        <input type="password" id="officer-password" required placeholder="••••••••">
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="submit-btn">
+                                    <span>Sign In</span>
+                                    <ion-icon name="arrow-forward-outline"></ion-icon>
+                                </button>
+                            </form>
+
+                            <div class="auth-footer">
+                                <div class="demo-section">
+                                    <p class="demo-label">Demo Account:</p>
+                                    <button type="button" class="demo-btn" data-email="officer@college.edu" data-pass="password123">
+                                        <span>officer@college.edu</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. RECRUITER LOGIN PAGE -->
+            <section id="page-recruiter-login" class="page-container hidden">
+                <div class="hero-section">
+                    <div class="hero-left">
+                        <div class="badge-new">⚡ Automated Campus Recruitment</div>
+                        <h1>Recruiter<br><span class="gradient-text">Portal</span></h1>
+                        <p class="hero-desc">Post jobs, screen candidates, and schedule interviews with promising talent.</p>
+                    </div>
+                    
+                    <div class="hero-right">
+                        <div class="auth-card glass">
+                            <div class="auth-header">
+                                <button class="back-btn" id="back-from-recruiter-login">
+                                    <ion-icon name="chevron-back-outline"></ion-icon>
+                                </button>
+                                <h2>Recruiter Login</h2>
+                                <p>Access the recruiter dashboard</p>
+                            </div>
+                            
+                            <form id="recruiter-login-form">
+                                <div class="input-group">
+                                    <label for="recruiter-email">Email Address</label>
+                                    <div class="input-wrapper">
+                                        <ion-icon name="mail-outline" class="input-icon"></ion-icon>
+                                        <input type="email" id="recruiter-email" required placeholder="recruiter@company.com">
+                                    </div>
+                                </div>
+
+                                <div class="input-group">
+                                    <label for="recruiter-password">Password</label>
+                                    <div class="input-wrapper">
+                                        <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
+                                        <input type="password" id="recruiter-password" required placeholder="••••••••">
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="submit-btn">
+                                    <span>Sign In</span>
+                                    <ion-icon name="arrow-forward-outline"></ion-icon>
+                                </button>
+                            </form>
+
+                            <div class="auth-footer">
+                                <div class="demo-section">
+                                    <p class="demo-label">Demo Accounts:</p>
+                                    <div class="demo-buttons-grid">
+                                        <button type="button" class="demo-btn" data-email="recruiter@google.com" data-pass="password123">
+                                            <span>Google</span>
+                                        </button>
+                                        <button type="button" class="demo-btn" data-email="recruiter@microsoft.com" data-pass="password123">
+                                            <span>Microsoft</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. LANDING & LOGIN PAGE (OLD - Will be replaced) -->
+            <section id="page-landing" class="page-container hidden">
+                <div class="hero-section">
+                    <div class="hero-left">
+                        <div class="badge-new">⚡ Automated Campus Recruitment</div>
+                        <h1>Centralized Placement <br><span class="gradient-text">Management Portal</span></h1>
+                        <p class="hero-desc">Automate registrations, track job eligibility checks, schedule interviews, and visualize placement statistics dynamically in one premium dashboard.</p>
+                        
+                        <div class="hero-stats">
+                            <div class="hero-stat-card">
+                                <h3>87%</h3>
+                                <p>Placement Rate</p>
+                            </div>
+                            <div class="hero-stat-card">
+                                <h3>44 LPA</h3>
+                                <p>Highest Package</p>
+                            </div>
+                            <div class="hero-stat-card">
+                                <h3>50+</h3>
+                                <p>Recruiters</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. STUDENT DASHBOARD -->
+            <section id="page-student" class="page-container hidden">
+                <div class="dashboard-layout">
+                    <!-- Dashboard Sidebar -->
+                    <aside class="sidebar">
+                        <nav class="sidebar-nav">
+                            <button class="sidebar-link active" data-target="student-profile">
+                                <ion-icon name="person-circle-outline"></ion-icon>
+                                <span>Academic Profile</span>
+                            </button>
+                            <button class="sidebar-link" data-target="student-jobs">
+                                <ion-icon name="briefcase-outline"></ion-icon>
+                                <span>Job Opportunities</span>
+                            </button>
+                            <button class="sidebar-link" data-target="student-applications">
+                                <ion-icon name="document-text-outline"></ion-icon>
+                                <span>Applications & Status</span>
+                            </button>
+                        </nav>
+                        <div class="sidebar-card">
+                            <h4>Placement Status</h4>
+                            <div class="status-indicator" id="student-status-badge">
+                                <span class="status-dot orange"></span>
+                                <span class="status-text">Looking for Jobs</span>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <!-- Dashboard Main Panel -->
+                    <div class="dashboard-main">
+                        <!-- Profile Sub-page -->
+                        <div id="student-profile" class="dashboard-subpage">
+                            <div class="section-header">
+                                <h2>Academic Profile</h2>
+                                <p>Manage your details used by recruiters for screening</p>
+                            </div>
+                            
+                            <div class="profile-card glass card-padding">
+                                <form id="student-profile-form">
+                                    <div class="form-row">
+                                        <div class="form-col">
+                                            <label for="std-name">Full Name</label>
+                                            <input type="text" id="std-name" required placeholder="Aarav Sharma">
+                                        </div>
+                                        <div class="form-col">
+                                            <label for="std-roll">Roll Number</label>
+                                            <input type="text" id="std-roll" required placeholder="CS2023001">
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-col">
+                                            <label for="std-branch">Branch</label>
+                                            <select id="std-branch" required>
+                                                <option value="Computer Science">Computer Science & Eng</option>
+                                                <option value="Information Technology">Information Technology</option>
+                                                <option value="Electronics & Comm">Electronics & Comm Eng</option>
+                                                <option value="Mechanical Eng">Mechanical Eng</option>
+                                                <option value="Civil Eng">Civil Eng</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-col">
+                                            <label for="std-cgpa">Current CGPA</label>
+                                            <input type="number" step="0.01" min="0" max="10" id="std-cgpa" required placeholder="8.50">
+                                        </div>
+                                        <div class="form-col">
+                                            <label for="std-backlogs">Active Backlogs</label>
+                                            <input type="number" min="0" max="10" id="std-backlogs" required placeholder="0">
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-col">
+                                            <label for="std-skills">Core Skills (comma separated)</label>
+                                            <input type="text" id="std-skills" placeholder="Java, Spring Boot, MySQL, JavaScript, HTML, CSS">
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-col">
+                                            <label for="std-resume">Resume & Bio Summary</label>
+                                            <textarea id="std-resume" rows="4" placeholder="Brief statement about your projects, experience, or academic achievements..."></textarea>
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="save-btn">
+                                        <ion-icon name="cloud-upload-outline"></ion-icon>
+                                        <span>Update Profile Info</span>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Jobs Sub-page -->
+                        <div id="student-jobs" class="dashboard-subpage hidden">
+                            <div class="section-header">
+                                <h2>Job Opportunities</h2>
+                                <p>Apply for positions matched to your profile criteria</p>
+                            </div>
+
+                            <div class="job-grid" id="student-job-list">
+                                <!-- Dynamically generated job cards will go here -->
+                            </div>
+                        </div>
+
+                        <!-- Applications Sub-page -->
+                        <div id="student-applications" class="dashboard-subpage hidden">
+                            <div class="section-header">
+                                <h2>Application & Interview Status</h2>
+                                <p>Track the progress of your active applications in real-time</p>
+                            </div>
+                            
+                            <div class="application-tracker-container">
+                                <div class="application-list-panel glass">
+                                    <h3>Applications</h3>
+                                    <div class="tracker-list" id="student-tracker-list">
+                                        <!-- Dynamically generated list -->
+                                    </div>
+                                </div>
+
+                                <div class="application-details-panel glass" id="tracker-details-panel">
+                                    <div class="empty-detail-state">
+                                        <ion-icon name="trail-sign-outline"></ion-icon>
+                                        <p>Select an application to view the full recruitment timeline</p>
+                                    </div>
+                                    <!-- Dynamic Details Card will load here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. PLACEMENT OFFICER DASHBOARD -->
+            <section id="page-officer" class="page-container hidden">
+                <div class="dashboard-layout">
+                    <!-- Dashboard Sidebar -->
+                    <aside class="sidebar">
+                        <nav class="sidebar-nav">
+                            <button class="sidebar-link active" data-target="officer-overview">
+                                <ion-icon name="analytics-outline"></ion-icon>
+                                <span>Overview & Stats</span>
+                            </button>
+                            <button class="sidebar-link" data-target="officer-students">
+                                <ion-icon name="people-outline"></ion-icon>
+                                <span>Student Directory</span>
+                            </button>
+                            <button class="sidebar-link" data-target="officer-post-job">
+                                <ion-icon name="create-outline"></ion-icon>
+                                <span>Post Job Opening</span>
+                            </button>
+                            <button class="sidebar-link" data-target="officer-interviews">
+                                <ion-icon name="calendar-outline"></ion-icon>
+                                <span>Schedule Interviews</span>
+                            </button>
+                        </nav>
+                    </aside>
+
+                    <!-- Dashboard Main Panel -->
+                    <div class="dashboard-main">
+                        <!-- Overview Panel -->
+                        <div id="officer-overview" class="dashboard-subpage">
+                            <div class="section-header">
+                                <h2>Placement Overview</h2>
+                                <p>Collation of current drive activities and conversion tracking</p>
+                            </div>
+
+                            <!-- Stat Counter Cards -->
+                            <div class="dashboard-stats-grid">
+                                <div class="stat-card glass">
+                                    <div class="stat-icon blue"><ion-icon name="people-outline"></ion-icon></div>
+                                    <div class="stat-vals">
+                                        <h3 id="stat-total-students">0</h3>
+                                        <p>Registered Students</p>
+                                    </div>
+                                </div>
+                                <div class="stat-card glass">
+                                    <div class="stat-icon green"><ion-icon name="checkmark-circle-outline"></ion-icon></div>
+                                    <div class="stat-vals">
+                                        <h3 id="stat-placed-students">0</h3>
+                                        <p>Students Placed</p>
+                                    </div>
+                                </div>
+                                <div class="stat-card glass">
+                                    <div class="stat-icon purple"><ion-icon name="briefcase-outline"></ion-icon></div>
+                                    <div class="stat-vals">
+                                        <h3 id="stat-total-jobs">0</h3>
+                                        <p>Total Job Postings</p>
+                                    </div>
+                                </div>
+                                <div class="stat-card glass">
+                                    <div class="stat-icon orange"><ion-icon name="ribbon-outline"></ion-icon></div>
+                                    <div class="stat-vals">
+                                        <h3 id="stat-placement-ratio">0%</h3>
+                                        <p>Placement Percentage</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Charts Grid -->
+                            <div class="charts-grid">
+                                <div class="chart-card glass">
+                                    <h3>Branch-wise Placement Statistics</h3>
+                                    <div class="chart-container">
+                                        <canvas id="branch-chart" width="400" height="220"></canvas>
+                                    </div>
+                                </div>
+                                <div class="chart-card glass">
+                                    <h3>Application Status Breakdown</h3>
+                                    <div class="chart-container">
+                                        <canvas id="status-chart" width="400" height="220"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Students Panel -->
+                        <div id="officer-students" class="dashboard-subpage hidden">
+                            <div class="section-header">
+                                <h2>Student Records Directory</h2>
+                                <p>Search and filter academic status of all registered students</p>
+                            </div>
+
+                            <!-- Directory Filters -->
+                            <div class="filter-bar glass">
+                                <div class="search-input-wrapper">
+                                    <ion-icon name="search-outline"></ion-icon>
+                                    <input type="text" id="officer-student-search" placeholder="Search by name, roll no, or skills...">
+                                </div>
+                                <div class="select-wrapper">
+                                    <select id="officer-student-branch-filter">
+                                        <option value="All">All Branches</option>
+                                        <option value="Computer Science">Computer Science</option>
+                                        <option value="Information Technology">Information Technology</option>
+                                        <option value="Electronics & Comm">Electronics & Comm</option>
+                                        <option value="Mechanical Eng">Mechanical Eng</option>
+                                        <option value="Civil Eng">Civil Eng</option>
+                                    </select>
+                                </div>
+                                <div class="select-wrapper">
+                                    <select id="officer-student-status-filter">
+                                        <option value="All">All Statuses</option>
+                                        <option value="Placed">Placed</option>
+                                        <option value="Looking for Jobs">Looking for Jobs</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Students Table -->
+                            <div class="table-container glass">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Roll No</th>
+                                            <th>Name</th>
+                                            <th>Branch</th>
+                                            <th>CGPA</th>
+                                            <th>Backlogs</th>
+                                            <th>Skills</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="officer-students-table-body">
+                                        <!-- Dynamic student rows -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Job Posting Creation -->
+                        <div id="officer-post-job" class="dashboard-subpage hidden">
+                            <div class="section-header">
+                                <h2>Create Job Posting</h2>
+                                <p>Publish campus recruitment opportunities with specific screening criteria</p>
+                            </div>
+
+                            <div class="job-creation-layout">
+                                <div class="form-container glass card-padding">
+                                    <form id="officer-job-form">
+                                        <div class="form-row">
+                                            <div class="form-col">
+                                                <label for="job-company">Company Name</label>
+                                                <select id="job-company" required>
+                                                    <!-- Dynamic list of companies -->
+                                                </select>
+                                            </div>
+                                            <div class="form-col">
+                                                <label for="job-title">Job Title</label>
+                                                <input type="text" id="job-title" required placeholder="Software Development Engineer I">
+                                            </div>
+                                        </div>
+
+                                        <div class="form-row">
+                                            <div class="form-col">
+                                                <label for="job-salary">Compensation Package (LPA)</label>
+                                                <input type="number" step="0.1" id="job-salary" required placeholder="12.5">
+                                            </div>
+                                            <div class="form-col">
+                                                <label for="job-location">Location</label>
+                                                <input type="text" id="job-location" required placeholder="Bangalore (Hybrid)">
+                                            </div>
+                                        </div>
+
+                                        <div class="criteria-divider">Eligibility Criteria</div>
+
+                                        <div class="form-row">
+                                            <div class="form-col">
+                                                <label for="job-min-cgpa">Minimum CGPA required</label>
+                                                <input type="number" step="0.1" min="0" max="10" id="job-min-cgpa" required placeholder="7.5">
+                                            </div>
+                                            <div class="form-col">
+                                                <label for="job-max-backlogs">Maximum Active Backlogs Allowed</label>
+                                                <input type="number" min="0" max="10" id="job-max-backlogs" required placeholder="0">
+                                            </div>
+                                        </div>
+
+                                        <div class="form-row">
+                                            <div class="form-col">
+                                                <label>Eligible Engineering Branches</label>
+                                                <div class="checkbox-group">
+                                                    <label class="cb-container">
+                                                        <input type="checkbox" name="job-branches" value="Computer Science" checked>
+                                                        <span class="cb-checkmark"></span> Computer Science
+                                                    </label>
+                                                    <label class="cb-container">
+                                                        <input type="checkbox" name="job-branches" value="Information Technology" checked>
+                                                        <span class="cb-checkmark"></span> Information Technology
+                                                    </label>
+                                                    <label class="cb-container">
+                                                        <input type="checkbox" name="job-branches" value="Electronics & Comm" checked>
+                                                        <span class="cb-checkmark"></span> Electronics & Comm
+                                                    </label>
+                                                    <label class="cb-container">
+                                                        <input type="checkbox" name="job-branches" value="Mechanical Eng">
+                                                        <span class="cb-checkmark"></span> Mechanical Eng
+                                                    </label>
+                                                    <label class="cb-container">
+                                                        <input type="checkbox" name="job-branches" value="Civil Eng">
+                                                        <span class="cb-checkmark"></span> Civil Eng
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-row">
+                                            <div class="form-col">
+                                                <label for="job-desc">Job Description & Skills Sought</label>
+                                                <textarea id="job-desc" rows="4" required placeholder="Outline job responsibilities and technical expectations..."></textarea>
+                                            </div>
+                                        </div>
+
+                                        <button type="submit" class="save-btn">
+                                            <ion-icon name="paper-plane-outline"></ion-icon>
+                                            <span>Publish Opportunity</span>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Schedule Interviews -->
+                        <div id="officer-interviews" class="dashboard-subpage hidden">
+                            <div class="section-header">
+                                <h2>Schedule Interviews</h2>
+                                <p>Manage timings and credentials for shortlisted candidates</p>
+                            </div>
+
+                            <div class="interview-scheduling-layout">
+                                <div class="scheduling-form-panel glass card-padding">
+                                    <h3>Create Interview Slot</h3>
+                                    <form id="officer-schedule-form">
+                                        <div class="form-row">
+                                            <div class="form-col">
+                                                <label for="sched-candidate">Select Shortlisted Candidate</label>
+                                                <select id="sched-candidate" required>
+                                                    <option value="">-- Select Candidate --</option>
+                                                    <!-- Dynamic options loaded from Shortlisted applications -->
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="form-col">
+                                                <label for="sched-date">Interview Date</label>
+                                                <input type="date" id="sched-date" required>
+                                            </div>
+                                            <div class="form-col">
+                                                <label for="sched-time">Time Slot</label>
+                                                <input type="time" id="sched-time" required>
+                                            </div>
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="form-col">
+                                                <label for="sched-link">Meeting Link (e.g. Google Meet)</label>
+                                                <input type="url" id="sched-link" required placeholder="https://meet.google.com/abc-defg-hij">
+                                            </div>
+                                        </div>
+                                        <button type="submit" class="save-btn">
+                                            <ion-icon name="alarm-outline"></ion-icon>
+                                            <span>Schedule Slot</span>
+                                        </button>
+                                    </form>
+                                </div>
+
+                                <div class="scheduled-list-panel glass">
+                                    <h3>Scheduled Interviews</h3>
+                                    <div class="scheduled-table-wrapper">
+                                        <table>
+                                            <thead>
+                                                <tr>
+                                                    <th>Date/Time</th>
+                                                    <th>Candidate</th>
+                                                    <th>Company & Job</th>
+                                                    <th>Link</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="scheduled-interviews-body">
+                                                <!-- Dynamic interview entries -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. RECRUITER DASHBOARD -->
+            <section id="page-recruiter" class="page-container hidden">
+                <div class="dashboard-layout">
+                    <!-- Dashboard Sidebar -->
+                    <aside class="sidebar">
+                        <nav class="sidebar-nav">
+                            <button class="sidebar-link active" data-target="recruiter-screening">
+                                <ion-icon name="funnel-outline"></ion-icon>
+                                <span>Candidate Screening</span>
+                            </button>
+                            <button class="sidebar-link" data-target="recruiter-results">
+                                <ion-icon name="trophy-outline"></ion-icon>
+                                <span>Update Results</span>
+                            </button>
+                        </nav>
+                        <div class="sidebar-card">
+                            <h4 id="recruiter-company-name">Google</h4>
+                            <p class="company-subtext">Active Recruitment Session</p>
+                        </div>
+                    </aside>
+
+                    <!-- Dashboard Main Panel -->
+                    <div class="dashboard-main">
+                        <!-- Screening Sub-page -->
+                        <div id="recruiter-screening" class="dashboard-subpage">
+                            <div class="section-header">
+                                <h2>Candidate Application Screening</h2>
+                                <p>Review student academic sheets and shortlist for scheduled interviews</p>
+                            </div>
+
+                            <div class="screening-controls glass">
+                                <label for="recruiter-job-filter">Select Job Opening:</label>
+                                <div class="select-wrapper">
+                                    <select id="recruiter-job-filter">
+                                        <!-- Dynamic job filter list -->
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="applicants-grid" id="recruiter-applicants-grid">
+                                <!-- Dynamic candidate profile cards -->
+                            </div>
+                        </div>
+
+                        <!-- Results Sub-page -->
+                        <div id="recruiter-results" class="dashboard-subpage hidden">
+                            <div class="section-header">
+                                <h2>Update Interview & Selection Status</h2>
+                                <p>Update results for students who completed their interview round</p>
+                            </div>
+
+                            <div class="table-container glass">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Roll No</th>
+                                            <th>Candidate</th>
+                                            <th>Job Role</th>
+                                            <th>Interview Time</th>
+                                            <th>Notes & Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="recruiter-results-table-body">
+                                        <!-- Dynamic interview results row -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+        
+        <!-- Toast Notification Alert -->
+        <div id="toast" class="toast-hidden">
+            <span id="toast-icon">⚡</span>
+            <span id="toast-message">Operation successful!</span>
+        </div>
+    </div>
+
+    <!-- Core interactive app logic -->
+    <script src="app.js"></script>
+</body>
+</html>
